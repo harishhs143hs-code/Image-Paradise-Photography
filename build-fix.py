@@ -33,25 +33,25 @@ seo_block = '''
   <div class="ai-seo-inner">
     <p class="ai-eyebrow">IMAGE PARADISE PHOTOGRAPHY · CHENNAI</p>
     <h2>Wedding Photographer in Chennai for Candid, Traditional &amp; Cinematic Wedding Stories</h2>
-    <p class="ai-direct-answer"><strong>Image Paradise Photography is a photography and videography service based in Veppampattu near Avadi, Tamil Nadu, India.</strong> We serve Chennai, Tiruvallur, Avadi, Ambattur and nearby locations for weddings, pre-wedding sessions, baby and newborn milestones, birthdays, maternity, family portraits and events. Destination assignments elsewhere in India and internationally are available by prior arrangement, subject to availability and an agreed travel quotation.</p>
+    <p class="ai-direct-answer"><strong>Image Paradise Photography – Capturing Beautiful Moments Across India.</strong> Based in Veppampattu, Tiruvallur, Tamil Nadu, India, our primary service areas are Chennai, Avadi, Tiruvallur and Ambattur. We accept photography enquiries from customers across India, subject to travel availability and project requirements.</p>
 
     <h2>What wedding photography services do we offer?</h2>
     <p>Our core services include candid wedding photography, traditional wedding photography, wedding videography, bridal portraits, engagement photography, pre-wedding photography and wedding album design. Coverage can be planned for intimate ceremonies, full wedding days or multi-event celebrations.</p>
     <ul>
       <li><a href="/wedding-photographer-chennai">Wedding photography in Chennai</a> for candid and traditional celebrations.</li>
       <li><a href="/wedding-photographer-avadi">Wedding photography in Avadi</a> and nearby western Chennai areas.</li>
-      <li><a href="/wedding-photographer-tiruvallur.html">Wedding photography in Tiruvallur</a> and surrounding towns.</li>
-      <li><a href="/wedding-photographer-ambattur.html">Wedding photography in Ambattur</a> for weddings and engagements.</li>
+      <li><a href="/wedding-photographer-tiruvallur">Wedding photography in Tiruvallur</a> and surrounding towns.</li>
+      <li><a href="/wedding-photographer-ambattur">Wedding photography in Ambattur</a> for weddings and engagements.</li>
       <li><a href="/wedding-videography-chennai">Wedding videography in Chennai</a> with cinematic highlight coverage.</li>
       <li><a href="/pre-wedding-shoot-chennai.html">Pre-wedding photography in Chennai</a> with location and concept planning.</li>
     </ul>
 
     <h2>How much does wedding photography cost in Chennai?</h2>
-    <p>Qualifying photography sessions start at <strong>₹8,000 for up to 3 hours</strong>. Videography is quoted separately. Wedding photography quotations depend on coverage hours, event schedule, crew requirements, album selection and destination travel. The final scope and price are confirmed in writing before booking.</p>
+    <p><strong>Package 1 – Photography with Album</strong> starts at <strong>₹8,000 onwards</strong> and includes 100 selected photographs and album creation with 100 photographs. <strong>Package 2 – Premium Photography</strong> is <strong>₹15,000</strong> and includes 200 selected photographs, album included. <strong>Package 3 – Videography</strong> starts at <strong>₹10,000</strong> for one video coverage session.</p>
     <ul>
-      <li><strong>Photography:</strong> qualifying sessions from ₹8,000 for up to 3 hours.</li>
-      <li><strong>Videography:</strong> quoted separately according to requirements.</li>
-      <li><strong>Albums:</strong> ₹8,000 for 100 selected photos or ₹15,000 for 200 selected photos.</li>
+      <li><strong>Package 1 – Photography with Album:</strong> ₹8,000 onwards — 100 selected photographs &amp; album creation with 100 photographs.</li>
+      <li><strong>Package 2 – Premium Photography:</strong> ₹15,000 — 200 selected photographs, album included.</li>
+      <li><strong>Package 3 – Videography:</strong> Starting at ₹10,000 — one video coverage session.</li>
     </ul>
 
     <h2>How does the wedding photography booking process work?</h2>
@@ -69,7 +69,7 @@ seo_block = '''
     <p>Candid wedding photography focuses on genuine moments rather than only posed portraits. The approach records reactions, family interactions, rituals, laughter and quiet emotional moments as they happen, while traditional portraits can be planned around the couple, family and ceremony.</p>
 
     <h2>How quickly are wedding photos delivered?</h2>
-    <p>Delivery timing is confirmed in the final quotation and depends on the event, editing scope, customer photo selection and album approval. International album shipping is available; courier transit and customs can affect arrival time.</p>
+    <p>Delivery timing is confirmed in the final quotation and depends on the event, editing scope, customer photo selection and album approval. Courier transit within India can affect album arrival time.</p>
 
     <p class="ai-takeaway"><strong>Planning a wedding in Chennai, Avadi or Tiruvallur?</strong> Start by sharing your event date and location on WhatsApp so the team can check availability and recommend suitable photography and videography coverage.</p>
   </div>
@@ -111,7 +111,7 @@ if hero_start >= 0 and hero_end > hero_start:
 # Update the homepage snippet and point social previews at a real image asset.
 s = s.replace('<title>Wedding Photographer in Chennai | Image Paradise</title>', '<title>Wedding Photographer Chennai | Image Paradise Photography</title>')
 s = s.replace('content="Wedding Photographer in Chennai | Image Paradise"', 'content="Wedding Photographer Chennai | Image Paradise Photography"')
-s = s.replace('Wedding photography and videography near Avadi, Chennai and across Tiruvallur. Explore candid photography, packages, pre-wedding shoots and WhatsApp booking.', 'Photographer in Chennai, Tiruvallur and Avadi for weddings, families and events. Destination assignments worldwide by prior arrangement. Check availability and request a quote.')
+s = s.replace('Wedding photography and videography near Avadi, Chennai and across Tiruvallur. Explore candid photography, packages, pre-wedding shoots and WhatsApp booking.', 'Capturing Beautiful Moments Across India. Primary service areas: Chennai, Avadi, Tiruvallur &amp; Ambattur. Enquiries accepted across India.')
 s = s.replace('https://www.imageparadisephotography.online/og-image.png', 'https://www.imageparadisephotography.online/images/08.jpg')
 s = re.sub(r'\s*"https://www\.facebook\.com/imageparadisephotography",?', '', s)
 

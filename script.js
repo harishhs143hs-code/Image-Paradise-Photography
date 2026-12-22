@@ -13,43 +13,65 @@ document.addEventListener('DOMContentLoaded', () => {
     heroVideo.muted = true;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
-      // Respect the visitor's motion preference: keep the poster visible, do not autoplay.
       heroVideo.pause();
       heroVideo.removeAttribute('autoplay');
       if (heroMuteBtn) heroMuteBtn.hidden = true;
     } else {
-      heroVideo.play().catch(() => {
-        const start = () => { heroVideo.play().catch(() => {}); };
-        document.addEventListener('touchstart', start, { once: true });
-        document.addEventListener('click',      start, { once: true });
-      });
+      const startVideo = () => {
+        const sources = heroVideo.querySelectorAll('source[data-src]');
+        let updated = false;
+        sources.forEach((source) => {
+          if (!source.getAttribute('src') && source.dataset.src) {
+            source.setAttribute('src', source.dataset.src);
+            updated = true;
+          }
+        });
+        if (updated) heroVideo.load();
+        heroVideo.play().catch(() => {
+          const retry = () => { heroVideo.play().catch(() => {}); };
+          document.addEventListener('touchstart', retry, { once: true });
+          document.addEventListener('click', retry, { once: true });
+        });
+      };
+      if (document.readyState === 'complete') startVideo();
+      else window.addEventListener('load', () => setTimeout(startVideo, 600), { once: true });
+
       if (heroMuteBtn) {
         heroMuteBtn.addEventListener('click', () => {
           heroVideo.muted = !heroVideo.muted;
           if (heroMuteLbl) heroMuteLbl.textContent = heroVideo.muted ? 'Sound off' : 'Sound on';
           heroMuteBtn.setAttribute('aria-label', heroVideo.muted ? 'Unmute promo video' : 'Mute promo video');
+          heroMuteBtn.setAttribute('aria-pressed', String(!heroVideo.muted));
         });
       }
     }
   }
 
-  // The full-screen loader was removed so content is visible immediately.\n  /* ── CUSTOM CURSOR ───────────────────────────── */
+  /* ── CUSTOM CURSOR (on-demand rAF, fine pointer only) ── */
   const cur  = document.getElementById('cursor');
   const ring = document.getElementById('cursorRing');
   if (cur && ring && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => {
-      cur.style.left = e.clientX + 'px';
-      cur.style.top  = e.clientY + 'px';
-    });
-    (function loop() {
-      rx += (parseFloat(cur.style.left||0) - rx) * .13;
-      ry += (parseFloat(cur.style.top||0)  - ry) * .13;
+    document.body.classList.add('has-custom-cursor');
+    let tx = 0, ty = 0, rx = 0, ry = 0, rafId = 0;
+    const step = () => {
+      rx += (tx - rx) * 0.16;
+      ry += (ty - ry) * 0.16;
       ring.style.left = rx + 'px';
       ring.style.top  = ry + 'px';
-      requestAnimationFrame(loop);
-    })();
-    document.querySelectorAll('a,button,.chip,.g-item').forEach(el => {
+      if (Math.abs(tx - rx) > 0.3 || Math.abs(ty - ry) > 0.3) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        rafId = 0;
+      }
+    };
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      cur.style.left = tx + 'px';
+      cur.style.top  = ty + 'px';
+      if (!rafId) rafId = requestAnimationFrame(step);
+    }, { passive: true });
+    document.querySelectorAll('a,button,.chip,.g-item').forEach((el) => {
       el.addEventListener('mouseenter', () => { cur.style.width='18px'; cur.style.height='18px'; ring.style.width='56px'; ring.style.height='56px'; ring.style.opacity='.25'; });
       el.addEventListener('mouseleave', () => { cur.style.width='8px'; cur.style.height='8px'; ring.style.width='32px'; ring.style.height='32px'; ring.style.opacity='.5'; });
     });
@@ -145,6 +167,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (menu) menu.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', () => { menu.classList.remove('open'); syncMenuState(); document.body.style.overflow = ''; });
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && menu.classList.contains('open')) {
+      menu.classList.remove('open');
+      syncMenuState();
+      document.body.style.overflow = '';
+      if (ham) ham.focus();
+    }
+  });
   if (btt) btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   /* ── REFER & EARN NAV TAB ───────────────────── */
@@ -200,9 +230,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const chips = document.querySelectorAll('.chip');
   const gItems = document.querySelectorAll('.g-item');
   chips.forEach(chip => chip.addEventListener('click', () => {
-    chips.forEach(c => c.classList.remove('active')); chip.classList.add('active');
+    chips.forEach(c => {
+      c.classList.remove('active');
+      c.setAttribute('aria-pressed', 'false');
+    });
+    chip.classList.add('active');
+    chip.setAttribute('aria-pressed', 'true');
     const f = chip.dataset.f;
-    gItems.forEach(item => { const match = f === 'all' || item.dataset.c === f; item.classList.toggle('hidden', !match); item.classList.toggle('visible', match); });
+    gItems.forEach(item => {
+      const match = f === 'all' || item.dataset.c === f;
+      item.classList.toggle('hidden', !match);
+      item.classList.toggle('visible', match);
+      if (match) item.classList.add('in');
+    });
   }));
 
   /* ── LIGHTBOX ────────────────────────────────── */
@@ -214,22 +254,66 @@ document.addEventListener('DOMContentLoaded', () => {
   const lbR = document.getElementById('lbR');
   const itemArr = Array.from(gItems);
   let lbIdx = 0;
-  function openLB(idx) {
-    if (!lb || !lbStage) return;
-    lbIdx = idx; const item = itemArr[lbIdx]; if (!item) return;
-    const img = item.querySelector('img'); const cap = item.querySelector('.g-overlay p'); const sub = item.querySelector('.g-overlay span');
-    lbStage.innerHTML = '';
-    if (img) { const im = document.createElement('img'); im.src = img.src; im.alt = img.alt || ''; lbStage.appendChild(im); }
-    if (lbCap) lbCap.textContent = (cap ? cap.textContent : '') + (sub ? ' · ' + sub.textContent : '');
-    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  let lastTrigger = null;
+  function visibleItems() {
+    const vis = itemArr.filter(item => !item.classList.contains('hidden'));
+    return vis.length ? vis : itemArr;
   }
-  function closeLB() { if (lb) lb.classList.remove('open'); document.body.style.overflow = ''; }
-  itemArr.forEach((item, i) => item.addEventListener('click', () => openLB(i)));
+  function openLB(item) {
+    if (!lb || !lbStage || !item) return;
+    const pool = visibleItems();
+    lbIdx = Math.max(0, pool.indexOf(item));
+    const img = item.querySelector('img');
+    const cap = item.querySelector('.g-overlay p');
+    const sub = item.querySelector('.g-overlay span');
+    lbStage.innerHTML = '';
+    if (img) {
+      const im = document.createElement('img');
+      im.src = img.currentSrc || img.src;
+      im.alt = img.alt || '';
+      lbStage.appendChild(im);
+    }
+    if (lbCap) lbCap.textContent = (cap ? cap.textContent : '') + (sub ? ' · ' + sub.textContent : '');
+    if (!lb.classList.contains('open')) lastTrigger = document.activeElement;
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (lbX) lbX.focus();
+  }
+  function closeLB() {
+    if (!lb) return;
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+  itemArr.forEach(item => {
+    item.addEventListener('click', () => openLB(item));
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLB(item);
+      }
+    });
+  });
   if (lbX) lbX.addEventListener('click', closeLB);
-  if (lbL) lbL.addEventListener('click', e => { e.stopPropagation(); if (itemArr.length) openLB((lbIdx - 1 + itemArr.length) % itemArr.length); });
-  if (lbR) lbR.addEventListener('click', e => { e.stopPropagation(); if (itemArr.length) openLB((lbIdx + 1) % itemArr.length); });
+  if (lbL) lbL.addEventListener('click', e => {
+    e.stopPropagation();
+    const pool = visibleItems();
+    if (pool.length) openLB(pool[(lbIdx - 1 + pool.length) % pool.length]);
+  });
+  if (lbR) lbR.addEventListener('click', e => {
+    e.stopPropagation();
+    const pool = visibleItems();
+    if (pool.length) openLB(pool[(lbIdx + 1) % pool.length]);
+  });
   if (lb) lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
-  document.addEventListener('keydown', e => { if (!lb || !lb.classList.contains('open')) return; if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft' && lbL) lbL.click(); if (e.key === 'ArrowRight' && lbR) lbR.click(); });
+  document.addEventListener('keydown', e => {
+    if (!lb || !lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLB();
+    if (e.key === 'ArrowLeft' && lbL) lbL.click();
+    if (e.key === 'ArrowRight' && lbR) lbR.click();
+  });
 
   /* ── TESTIMONIAL SLIDER ──────────────────────── */
   const ttrack = document.getElementById('ttrack');
@@ -317,8 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
     startAboutSlideshow();
   }
 
-  /* ── PERFORMANCE: BASIC OBSERVABILITY ──────── */
-  if ('PerformanceObserver' in window) { try { const lcpObserver = new PerformanceObserver(list => { const entries=list.getEntries(); const lastEntry=entries[entries.length-1]; if(lastEntry) console.log('LCP:',lastEntry.startTime.toFixed(2),'ms'); }); lcpObserver.observe({type:'largest-contentful-paint',buffered:true}); } catch(e) {} }
+  /* Performance observability removed debug console output in production. */
 
 
   /* ── CTA COPY A/B TEST (one variable: wording) ── */
@@ -372,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const alreadySeen = (() => { try { return sessionStorage.getItem('ip_exit_nudge_seen') === '1'; } catch (_) { return false; } })();
     const showNudge = () => {
       if (dismissed || alreadySeen || !exitNudge.hidden) return;
-      if (document.querySelector('#whatsappLeadForm [name="website"]')?.value) return;
+      if (document.querySelector('#whatsappLeadForm [name="companyWebsite"]')?.value) return;
       if (document.querySelector('#whatsappLeadForm input:focus, #whatsappLeadForm textarea:focus')) return;
       lastFocused = document.activeElement;
       exitNudge.hidden = false;

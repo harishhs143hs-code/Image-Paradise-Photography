@@ -8,3 +8,25 @@ html{scroll-behavior:smooth}body{color:var(--ip-ink);background:var(--ip-paper)}
 .ip-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.ip-price-card{padding:24px;border:1px solid var(--ip-line);border-radius:18px;background:#fff}.ip-price-card strong{display:block;color:var(--ip-plum);font-size:1.8rem}.ip-faq{padding:18px 0;border-bottom:1px solid var(--ip-line)}.ip-faq h3{margin:0 0 7px}.ip-faq p{margin:0}.site-footer{background:var(--ip-plum);color:rgba(255,255,255,.82)}.site-footer a,.site-footer strong{color:#fff}
 .service-discovery-section{padding:clamp(46px,7vw,88px) 20px;background:linear-gradient(180deg,#fff,#fff5f8)}.service-discovery-inner{max-width:1180px;margin:0 auto}.service-discovery-kicker{color:var(--ip-rose-dark);font-weight:800;letter-spacing:.15em;font-size:.76rem}.service-discovery-inner h2{color:var(--ip-plum);font-size:clamp(2rem,4.2vw,3.5rem)}.service-discovery-lead{max-width:800px;color:var(--ip-muted);font-size:1.08rem;line-height:1.75}.service-discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}.service-discovery-grid a{display:block;min-height:116px;padding:21px;border:1px solid var(--ip-line);border-radius:18px;background:#fff;color:var(--ip-plum);text-decoration:none;box-shadow:0 8px 24px rgba(48,30,46,.04)}.service-discovery-grid strong{display:block;margin-bottom:7px;color:var(--ip-plum)}.service-discovery-grid span{display:block;color:var(--ip-muted);font-size:.9rem}.service-discovery-note{padding:16px;border:1px solid var(--ip-line);border-radius:16px;background:#fff;color:var(--ip-muted)}:focus-visible{outline:3px solid rgba(217,47,118,.5);outline-offset:3px}
 @media(max-width:800px){.ip-hero{grid-template-columns:1fr}.ip-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-card-grid,.service-discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.page-main{width:calc(100% - 28px);margin:24px auto 44px}.ip-hero{padding:22px}.ip-proof-strip,.ip-card-grid,.ip-price-grid,.service-discovery-grid{grid-template-columns:1fr}.cta{width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Netflix-inspired subscription pricing grid on service pages */
+.ip-price-grid--nf{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:clamp(18px,3vw,26px);border-radius:22px;background:radial-gradient(ellipse 75% 60% at 50% 45%,rgba(216,27,96,.18),transparent 72%),linear-gradient(180deg,#120509 0%,#240b18 55%,#120509 100%);align-items:stretch}
+.ip-price-card.ip-nf-card{padding:0;overflow:hidden;border:1px solid rgba(240,98,146,.24);border-radius:18px;background:#1c0a12;color:#fff;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.ip-price-card.ip-nf-card:hover{transform:translateY(-6px);border-color:rgba(240,98,146,.55);box-shadow:0 20px 44px rgba(216,27,96,.25)}
+.ip-price-card.ip-nf-card.is-featured{border:2px solid #d81b60;background:linear-gradient(180deg,#2a0d1b 0%,#1b0711 100%);box-shadow:0 18px 46px rgba(216,27,96,.32)}
+.ip-nf-tab{background:#d81b60;color:#fff;text-align:center;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px}
+.ip-nf-head{padding:18px 20px 16px;color:#fff}
+.ip-nf-head--rose{background:linear-gradient(135deg,#4a0d29,#880e4f)}
+.ip-nf-head--featured{background:linear-gradient(135deg,#880e4f,#d81b60 60%,#f06292)}
+.ip-nf-head--plum{background:linear-gradient(135deg,#340b1f,#6a1b4d 60%,#ad1457)}
+.ip-nf-head .ip-eyebrow{color:rgba(255,255,255,.82);display:block;margin-bottom:4px}
+.ip-nf-head h3{margin:0;color:#fff;font-size:1.22rem;line-height:1.22}
+.ip-nf-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.ip-nf-body>strong{color:#fff;font-size:1.85rem;line-height:1.15;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);font-variant-numeric:tabular-nums}
+.ip-nf-body>strong small{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.78)}
+.ip-nf-body ul{list-style:none;margin:0 0 18px;padding:0;flex:1}
+.ip-nf-body li{color:rgba(255,255,255,.92);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.92rem}
+.ip-nf-cta{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(240,98,146,.55);background:rgba(216,27,96,.15);color:#fff!important;text-decoration:none!important;font-weight:700;font-size:.88rem;transition:background .25s ease,border-color .25s ease}
+.ip-nf-cta:hover{background:#d81b60;border-color:#d81b60}
+.ip-nf-cta.is-primary{background:#d81b60;border-color:#d81b60}
+.ip-nf-cta.is-primary:hover{background:#e91e63;border-color:#e91e63}
+@media(max-width:860px){.ip-price-grid--nf{grid-template-columns:1fr}.ip-price-card.ip-nf-card.is-featured{order:-1}}

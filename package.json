@@ -3,11 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vite",
+    "dev": "node server.js",
+    "start": "NODE_ENV=production node server.js",
     "build": "python3 build-fix.py && python3 postbuild-fix.py && python3 site-content-fix.py && python3 image-optimization.py && python3 final-audit-fix.py && vite build && python3 copy-assets.py",
     "preview": "vite preview"
   },
   "devDependencies": {
     "vite": "^5.4.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

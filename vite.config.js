@@ -4,14 +4,12 @@ export default defineConfig({
   root: '.',
   publicDir: 'public',
   server: {
-    port: 9091,
+    port: 3000,
     host: '0.0.0.0',
-    strictPort: true,
   },
   preview: {
-    port: 9091,
+    port: 3000,
     host: '0.0.0.0',
-    strictPort: true,
   },
   build: {
     outDir: 'dist',

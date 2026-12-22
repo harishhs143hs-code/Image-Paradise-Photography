@@ -5,19 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  <!-- Primary Meta Tags - Will be updated dynamically -->
-  <title>Blog Post | Image Paradise Photography</title>
-  <meta name="description" content="">
-  <meta name="robots" content="index, follow">
+  <!-- Primary Meta Tags - Updated dynamically per article -->
+  <title>Wedding Photography Tips &amp; Guides | Image Paradise</title>
+  <meta name="description" content="Wedding photography tips, venue guides and planning advice for couples in Chennai, Tiruvallur, Avadi and across Tamil Nadu.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.imageparadisephotography.online/blog-post.html">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
-  <meta property="og:url" content="">
-  <meta property="og:title" content="">
-  <meta property="og:description" content="">
-  <meta property="og:image" content="">
+  <meta property="og:url" content="https://www.imageparadisephotography.online/blog-post.html">
+  <meta property="og:title" content="Wedding Photography Tips &amp; Guides | Image Paradise">
+  <meta property="og:description" content="Wedding photography tips, venue guides and planning advice for couples in Chennai, Tiruvallur, Avadi and across Tamil Nadu.">
+  <meta property="og:image" content="https://www.imageparadisephotography.online/images/08.webp">
 
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wedding Photography Tips &amp; Guides | Image Paradise">
+  <meta name="twitter:description" content="Wedding photography tips, venue guides and planning advice for couples in Chennai, Tiruvallur, Avadi and across Tamil Nadu.">
+  <meta name="twitter:image" content="https://www.imageparadisephotography.online/images/08.webp">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
@@ -61,6 +65,7 @@
       .post-page { padding: 6rem 1.5rem 3rem; }
     }
   </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.imageparadisephotography.online/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.imageparadisephotography.online/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Blog Article", "item": "https://www.imageparadisephotography.online/blog-post.html"}]}</script>
 </head>
 <body>
 
@@ -68,7 +73,7 @@
 <header class="navbar" role="banner">
 <nav id="nav" role="navigation" aria-label="Main navigation">
   <a href="/" class="brand" aria-label="Image Paradise Photography Home">
-    <img src="images/Logo with Text Png.png" alt="Image Paradise Photography" width="150" height="30">
+    <img src="images/Logo%20with%20Text%20Png.webp" alt="Image Paradise Photography" width="150" height="38" decoding="async">
   </a>
   <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -86,7 +91,7 @@
 <main class="post-page">
   <!-- Breadcrumb -->
   <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Home</a> &gt; <a href="/blog.html">Blog</a> &gt; <span id="postBreadcrumb">Loading...</span>
+    <a href="/">Home</a> &gt; <a href="/blog">Blog</a> &gt; <span id="postBreadcrumb">Loading...</span>
   </nav>
 
   <!-- Post Content -->
@@ -98,7 +103,7 @@
   <div class="post-cta">
     <h3>Ready to Book Your Wedding Photographer?</h3>
     <p>Let's discuss your wedding plans and create beautiful memories together.</p>
-    <a href="/#contact">Enquire Now</a>
+    <a href="/#contact">Enquire Now</a> <a href="https://wa.me/917708510143" target="_blank" rel="noopener noreferrer" style="margin-left:0.5rem;border:1px solid #fff;background:transparent;color:#fff;">WhatsApp</a> <a href="tel:+917708510143" style="margin-left:0.5rem;border:1px solid #fff;background:transparent;color:#fff;">Call +91 77085 10143</a>
   </div>
 
   <!-- Related Posts -->
@@ -136,7 +141,7 @@
         <div class="post-error">
           <h2>Post Not Found</h2>
           <p>The requested article could not be found.</p>
-          <a href="/blog.html" style="color: var(--pk);">← Back to Blog</a>
+          <a href="/blog" style="color: var(--pk);">← Back to Blog</a>
         </div>
       `;
       return;
@@ -158,7 +163,7 @@
         <div class="post-error">
           <h2>Post Not Found</h2>
           <p>The requested article could not be found.</p>
-          <a href="/blog.html" style="color: var(--pk);">← Back to Blog</a>
+          <a href="/blog" style="color: var(--pk);">← Back to Blog</a>
         </div>
       `;
       return;
@@ -189,7 +194,7 @@
 
     const safeImageUrl = /^https:\/\//i.test(post.featured_image || '') ? post.featured_image : '';
     const imageHtml = safeImageUrl
-      ? `<div class="post-featured-image"><img src="${escapeHtml(safeImageUrl)}" alt="${escapeHtml(post.title)}" loading="lazy" decoding="async"></div>`
+      ? `<div class="post-featured-image"><img src="${escapeHtml(safeImageUrl)}" alt="${escapeHtml(post.title)}" width="1200" height="675" loading="lazy" decoding="async"></div>`
       : '';
     const safeContent = window.DOMPurify
       ? window.DOMPurify.sanitize(post.content || '', { USE_PROFILES: { html: true } })
@@ -265,5 +270,6 @@
   loadPost();
 </script>
 <script type="module" src="/script.js"></script>
+<script type="module" src="/marketing-analytics.js"></script>
 </body>
 </html>
