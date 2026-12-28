@@ -73,6 +73,51 @@
   </style>
   <link rel="stylesheet" href="site-audit-fixes.css">
   <style id="ip-editorial-upgrade">
+  /* Portfolio and gallery refinement */
+  #portfolio{position:relative;isolation:isolate;background:#fff;padding:clamp(76px,9vw,132px) clamp(20px,5vw,76px)}
+  #portfolio .sec-head{max-width:850px;margin:0 auto 34px;text-align:center}
+  #portfolio .sec-head h2{font-size:clamp(2.5rem,5vw,5rem);letter-spacing:-.045em;line-height:1.04}
+  #portfolio .sec-head>p{max-width:620px;margin:18px auto 0;color:#806b75;line-height:1.8}
+  #portfolio .filter-row{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 34px}
+  #portfolio .chip{border:1px solid rgba(216,27,96,.2);border-radius:99px;padding:10px 19px;background:#fff;color:#644653;font:600 .78rem 'DM Sans',sans-serif;letter-spacing:.02em;transition:all .25s ease}
+  #portfolio .chip:hover,#portfolio .chip.active{background:#D81B60;border-color:#D81B60;color:#fff;box-shadow:0 8px 22px rgba(216,27,96,.18)}
+  #portfolio .gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(95px,9vw,132px);gap:14px;max-width:1440px;margin:0 auto}
+  #portfolio .g-item{min-width:0;min-height:0;overflow:hidden;border-radius:5px;background:#f7edf1;cursor:zoom-in;position:relative;transition:opacity .25s,transform .35s}
+  #portfolio .g-item:nth-child(1){grid-column:span 5;grid-row:span 4}
+  #portfolio .g-item:nth-child(2){grid-column:span 4;grid-row:span 3}
+  #portfolio .g-item:nth-child(3){grid-column:span 3;grid-row:span 4}
+  #portfolio .g-item:nth-child(4){grid-column:span 4;grid-row:span 3}
+  #portfolio .g-item:nth-child(5){grid-column:span 3;grid-row:span 3}
+  #portfolio .g-item:nth-child(6){grid-column:span 5;grid-row:span 3}
+  #portfolio .g-item:nth-child(7){grid-column:span 4;grid-row:span 4}
+  #portfolio .g-item:nth-child(8){grid-column:span 4;grid-row:span 3}
+  #portfolio .g-wrap{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+  #portfolio .g-wrap img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .45s}
+  #portfolio .g-item:hover .g-wrap img{transform:scale(1.055);filter:saturate(1.05)}
+  #portfolio .g-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;padding:clamp(15px,2vw,28px);background:linear-gradient(180deg,transparent 35%,rgba(18,5,12,.76) 100%);opacity:0;transition:opacity .35s}
+  #portfolio .g-item:hover .g-overlay,#portfolio .g-item:focus-visible .g-overlay{opacity:1}
+  #portfolio .g-overlay p{margin:0;color:#fff;font:700 clamp(1rem,1.5vw,1.45rem)/1.2 'Playfair Display',Georgia,serif}
+  #portfolio .g-overlay span{color:rgba(255,255,255,.82);font-size:.72rem;letter-spacing:.06em}
+  #portfolio .g-item.hidden{display:none}
+  #portfolio .g-item.visible{animation:ipGalleryIn .35s ease both}
+  @keyframes ipGalleryIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  #portfolio .g-item:focus-visible{outline:3px solid #D81B60;outline-offset:4px}
+  #portfolio .lightbox{backdrop-filter:blur(12px);background:rgba(12,5,9,.96)}
+  #portfolio .lb-stage img{max-width:min(88vw,1200px);max-height:78vh;object-fit:contain}
+  #portfolio .lb-x,#portfolio .lb-l,#portfolio .lb-r{width:46px;height:46px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;backdrop-filter:blur(8px)}
+  #portfolio .lb-caption{color:#fff;letter-spacing:.04em}
+  @media(max-width:760px){
+    #portfolio{padding:64px 18px}
+    #portfolio .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(120px,34vw,210px);gap:9px}
+    #portfolio .g-item:nth-child(n){grid-column:span 1;grid-row:span 2}
+    #portfolio .g-item:nth-child(1),#portfolio .g-item:nth-child(4),#portfolio .g-item:nth-child(6),#portfolio .g-item:nth-child(8){grid-row:span 2}
+    #portfolio .g-overlay{opacity:1;padding:12px;background:linear-gradient(180deg,transparent 35%,rgba(18,5,12,.72) 100%)}
+    #portfolio .g-overlay p{font-size:1rem}
+    #portfolio .g-overlay span{font-size:.61rem}
+    #portfolio .chip{padding:9px 14px}
+  }
+  @media(prefers-reduced-motion:reduce){#portfolio .g-wrap img,#portfolio .g-overlay{transition:none}#portfolio .g-item.visible{animation:none}}
+
   .ip-editorial-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(56px,8vw,110px) 8vw;background:#fff}
   .ip-editorial-copy{max-width:600px}.ip-editorial-kicker{color:#D81B60;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
   .ip-editorial-copy h2,.ip-experience-head h2{font:700 clamp(2.2rem,4.5vw,4.2rem)/1.12 'Playfair Display',Georgia,serif;color:#24101b;margin:16px 0}
@@ -407,7 +452,7 @@
   <header class="sec-head">
     <div class="sec-badge" data-reveal="fade-up"><img src="images/Logo.webp" alt="Wedding photography by Image Paradise Photography" width="25" height="35" loading="lazy" decoding="async" aria-hidden="true">Our Portfolio</div>
     <h2 id="portfolio-heading" data-reveal="fade-up" data-delay="80">Stories we've <em>beautifully told</em></h2>
-    <p data-reveal="fade-up" data-delay="160">Every photograph is a love letter to the moment - Wedding photography in Chennai</p>
+    <p data-reveal="fade-up" data-delay="160">A curated collection of weddings, portraits, engagements and family moments captured by Image Paradise Photography.</p>
   </header>
 
   <div class="filter-row" data-reveal="fade-up" data-delay="80" role="group">
@@ -423,56 +468,56 @@
     <div class="g-item g-tall" data-c="wedding" data-reveal="fade-up" data-delay="0" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/DSC06228.webp" alt="Traditional Tamil wedding ceremony photography in Chennai - Candid moments captured by Image Paradise" loading="lazy" decoding="async" width="800" height="1200">
-        <div class="g-overlay"><p>Wedding Ceremony</p><span>Traditional Tamil Wedding · Chennai 2024</span></div>
+        <div class="g-overlay"><p>Wedding Ceremony</p><span>Wedding Photography</span></div>
       </div>
     </div>
 
     <div class="g-item" data-c="portrait" data-reveal="fade-up" data-delay="60" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/DSC09905.webp" alt="Golden hour bridal portrait photography Chennai - Beautiful candid bridal photoshoot" loading="lazy" decoding="async" width="1200" height="800">
-        <div class="g-overlay"><p>Bridal Radiance</p><span>Bridal Portrait Session · Chennai 2024</span></div>
+        <div class="g-overlay"><p>Bridal Radiance</p><span>Bridal Portrait</span></div>
       </div>
     </div>
 
     <div class="g-item g-tall" data-c="portrait" data-reveal="fade-up" data-delay="120" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/DSC01915.webp" alt="Studio portrait session Chennai - Professional portrait photography Tamil Nadu" loading="lazy" decoding="async" width="800" height="1200">
-        <div class="g-overlay"><p>Studio Elegance</p><span>Portrait Session · Chennai 2026</span></div>
+        <div class="g-overlay"><p>Studio Elegance</p><span>Portrait Photography</span></div>
       </div>
     </div>
 
     <div class="g-item g-wide" data-c="engagement" data-reveal="fade-up" data-delay="0" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/gallery1.webp" alt="Engagement photography couple Chennai - Romantic pre-wedding photos at garden" loading="lazy" decoding="async" width="1200" height="697">
-        <div class="g-overlay"><p>Engaged</p><span>Engagement Session · Chennai 2026</span></div>
+        <div class="g-overlay"><p>Engaged</p><span>Engagement Photography</span></div>
       </div>
     </div>
 
     <div class="g-item" data-c="family" data-reveal="fade-up" data-delay="80" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/MPS_6098.webp" alt="Family portrait photography Chennai - Birthday celebration family photoshoot" loading="lazy" decoding="async" width="846" height="1200">
-        <div class="g-overlay"><p>Family Celebration</p><span>Family Portrait · Tamil Nadu 2025</span></div>
+        <div class="g-overlay"><p>Family Celebration</p><span>Family Photography</span></div>
       </div>
     </div>
 
     <div class="g-item" data-c="wedding" data-reveal="fade-up" data-delay="0" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/AR_02707.webp" alt="Candid wedding couple outdoor photography - South Indian wedding photographer" loading="lazy" decoding="async" width="1200" height="960">
-        <div class="g-overlay"><p>The Sacred Union</p><span>Wedding Photography · Tamil Nadu 2025</span></div>
+        <div class="g-overlay"><p>The Sacred Union</p><span>Wedding Photography</span></div>
       </div>
     </div>
 
     <div class="g-item g-tall" data-c="portrait" data-reveal="fade-up" data-delay="60" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/DSC06422.webp" alt="Pre-wedding couple portrait Chennai - Romantic couple photoshoot" loading="lazy" decoding="async" width="800" height="1200">
-        <div class="g-overlay"><p>Timeless Together</p><span>Couple Portrait · 2026</span></div>
+        <div class="g-overlay"><p>Timeless Together</p><span>Couple Portrait</span></div>
       </div>
     </div>
 
     <div class="g-item g-wide" data-c="engagement" data-reveal="fade-up" data-delay="120" tabindex="0" role="button">
       <div class="g-wrap">
         <img src="images/DSC07067.webp" alt="Pre-wedding studio photography Chennai - Creative couple photoshoot" loading="lazy" decoding="async" width="1200" height="709">
-        <div class="g-overlay"><p>Before the Forever</p><span>Pre-Wedding Shoot · Chennai 2025</span></div>
+        <div class="g-overlay"><p>Before the Forever</p><span>Pre-Wedding Photography</span></div>
       </div>
     </div>
 
