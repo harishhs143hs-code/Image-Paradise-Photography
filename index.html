@@ -25,6 +25,9 @@
   <meta name="theme-color" content="#D81B60">
   <meta name="application-name" content="Image Paradise Photography">
 
+  <!-- Elfsight platform loader: load globally so the reviews widget initializes reliably -->
+  <script src="https://elfsightcdn.com/platform.js" async></script>
+
   <!-- Preload hero visual for faster LCP -->
   <link rel="preload" as="image" href="/images/08.webp" fetchpriority="high">
 
@@ -664,7 +667,6 @@
     <p>Read Google reviews shared by customers of Image Paradise Photography.</p>
   </header>
   <div class="ip-google-reviews-widget" style="width:min(100% - 40px,1200px);margin:0 auto 64px;">
-    <script src="https://elfsightcdn.com/platform.js" async></script>
     <div class="elfsight-app-b8cee3c5-1aa1-483c-a2f7-55840b0d2d25" data-elfsight-app-lazy></div>
   </div>
 </section>
