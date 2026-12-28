@@ -1079,3 +1079,55 @@ button, .btn-pink, .btn-outline, .whatsapp-lead-button { min-height: 44px; touch
  .ip-social-follow{padding:52px 22px}.ip-social-button{width:100%;justify-content:space-between}
 }
 @media(max-width:460px){.ip-why-grid{grid-template-columns:1fr}}
+
+
+/* ── ZERO-GRAVITY-INSPIRED EDITORIAL STRUCTURE (IMAGE PARADISE BRAND) ── */
+.ip-traditions,.ip-journal{padding:clamp(64px,8vw,112px) clamp(22px,7vw,100px);background:#fff}
+.ip-section-heading{max-width:850px;margin:0 auto 42px;text-align:center}
+.ip-section-heading h2,.ip-destination h2{font:700 clamp(2.1rem,4.2vw,4rem)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.035em;color:#28101c;margin:14px 0 16px}
+.ip-section-heading h2 em,.ip-destination h2 em{color:#D81B60}
+.ip-section-heading>p:last-child,.ip-destination-copy>p:not(.ip-editorial-kicker){max-width:68ch;margin:0 auto;color:#765d69;line-height:1.9}
+.ip-tradition-grid{max-width:1260px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(216,27,96,.16);border-left:1px solid rgba(216,27,96,.16)}
+.ip-tradition-grid a{min-height:190px;padding:clamp(20px,2.7vw,34px);display:flex;flex-direction:column;justify-content:center;gap:12px;border-right:1px solid rgba(216,27,96,.16);border-bottom:1px solid rgba(216,27,96,.16);background:#fff;text-decoration:none;transition:background .25s,transform .25s}
+.ip-tradition-grid a:hover{background:#fff5f8;transform:translateY(-3px)}
+.ip-tradition-grid span,.ip-journal-grid span{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:#D81B60}
+.ip-tradition-grid strong{font:700 clamp(1.15rem,1.6vw,1.45rem)/1.25 'Playfair Display',Georgia,serif;color:#28101c}
+.ip-tradition-grid small{font-size:.86rem;line-height:1.65;color:#806b75}
+.ip-destination{padding:clamp(64px,8vw,112px) clamp(22px,7vw,100px);background:#25101c;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(35px,7vw,100px);align-items:center}
+.ip-destination .ip-editorial-kicker{color:#ff9fbe}
+.ip-destination h2{color:#fff;max-width:650px}
+.ip-destination-copy>p:not(.ip-editorial-kicker){color:rgba(255,255,255,.72);margin:0;max-width:62ch}
+.ip-destination .ip-text-link{color:#ff9fbe;border-color:rgba(255,159,190,.45)}
+.ip-location-list{border-top:1px solid rgba(255,255,255,.2)}
+.ip-location-list a{display:flex;align-items:center;justify-content:space-between;padding:17px 2px;border-bottom:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font:600 clamp(1rem,1.5vw,1.25rem) 'DM Sans',sans-serif;transition:padding .2s,color .2s}
+.ip-location-list a:hover{padding-left:12px;color:#ff9fbe}
+.ip-location-list span{color:#ff9fbe;font-size:.72rem;letter-spacing:.15em}
+.ip-journal{background:#fff8fb}
+.ip-journal-heading{margin-bottom:36px}
+.ip-journal-grid{max-width:1260px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ip-journal-grid a{display:flex;flex-direction:column;align-items:flex-start;min-height:245px;padding:clamp(22px,2.7vw,34px);border:1px solid rgba(216,27,96,.16);background:#fff;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.ip-journal-grid a:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(80,20,50,.09)}
+.ip-journal-grid strong{margin:18px 0 10px;color:#28101c;font:700 clamp(1.25rem,1.8vw,1.65rem)/1.25 'Playfair Display',Georgia,serif}
+.ip-journal-grid small{color:#806b75;line-height:1.7;font-size:.87rem}
+.ip-journal-grid b{margin-top:auto;padding-top:22px;color:#D81B60;font-size:.82rem}
+#customer-feedback{padding:clamp(48px,6vw,82px) 22px;background:#fff}
+#customer-feedback .sec-head{max-width:850px;margin:auto}
+#customer-feedback .sec-head>p{max-width:66ch;margin:0 auto 22px}
+#customer-feedback .sec-head:after{content:"Read verified customer feedback on our Google Business Profile";display:block;margin:20px auto 0;color:#806b75;font-size:.9rem}
+#customer-feedback .sec-head .btn-pink{margin-top:14px}
+#photo-terms,#faq{scroll-margin-top:100px}
+#nav .nav-menu{gap:clamp(.65rem,1.15vw,1.3rem)}
+#nav .nav-menu>li>a{font-size:clamp(.68rem,.78vw,.8rem)}
+.nav-submenu{min-width:250px;padding:12px;border-radius:3px}
+.nav-submenu a{white-space:normal;line-height:1.4}
+@media(max-width:980px){#nav .nav-menu{gap:.65rem}#nav .nav-menu>li>a{font-size:.72rem}}
+@media(max-width:768px){
+ .ip-traditions,.ip-journal{padding:56px 20px}
+ .ip-tradition-grid{grid-template-columns:1fr 1fr}
+ .ip-tradition-grid a{min-height:160px;padding:19px}
+ .ip-destination{grid-template-columns:1fr;padding:58px 22px}
+ .ip-journal-grid{grid-template-columns:1fr}
+ .ip-journal-grid a{min-height:200px}
+}
+@media(max-width:460px){.ip-tradition-grid{grid-template-columns:1fr}.ip-section-heading{margin-bottom:28px}}
+@media(prefers-reduced-motion:reduce){.ip-tradition-grid a,.ip-journal-grid a,.ip-location-list a{transition:none}}
